@@ -168,7 +168,7 @@ footer{color:var(--bandacc);font-size:14px;margin-top:40px}
  <div class="grid" id="softwareGrid"></div>
  <h3 class="group">Games</h3>
  <div class="grid" id="gameGrid"></div>
- <p class="note">Cover art, screenshots and store links are being added.</p>
+ <p class="note">Cover art and screenshots for the other projects are being added.</p>
 </div></section>
 
 <section id="contact" class="band"><div class="wrap">
@@ -210,11 +210,11 @@ const projects=[
   cover:null,colors:["#0f766e","#134e4a"],shots:3},
  {id:"princess",kind:"game",title:"Princess of the Water Lilies",meta:"Why Knot Studio · Unity · PC (Steam)",
   short:"A 2D puzzle platformer released on Steam. I built its character controller and the systems that stream the open world as you move.",
-  desc:"A 2D puzzle platformer for PC, released on Steam. I was one of the programmers on the team and owned several of the core gameplay systems.",
-  facts:[["Role","Game Programmer"],["Engine","Unity 2D, C#"],["Platform","PC (Steam)"]],
+  desc:"A hand-drawn 2D platformer with gentle puzzles and boss fights: you play Princess, a cat raised by frogs, in a world caught between nature and machines. Developed by Why Knot Studio with Red Dunes Games and released on Steam in November 2025. I was one of its programmers and built several of its core gameplay systems.",
+  facts:[["Role","Game Programmer"],["Engine","Unity 2D, C#"],["Platform","PC (Steam)"],["Released","Nov 2025"]],
   did:["Built the 2D platformer character controller.","Built a scene controller for the 2D open world that loads and unloads areas, and the objects tied to them, as the player moves.","Built a generic shape-based detection system that can find any class of object with filters, reused for interactions and line-of-sight checks.","Prototyped mechanics, fixed bugs and joined playtests and design reviews, tracking work in Jira and Git."],
-  tags:["C#","Unity 2D","Jira","Git"],links:[["Steam page","https://store.steampowered.com/"]],
-  cover:null,colors:["#f472b6","#0e7490"],shots:4},
+  tags:["C#","Unity 2D","Jira","Git"],links:[["Steam page","https://store.steampowered.com/app/3102340/Princess_of_the_Water_Lilies/"]],
+  cover:"img/princess-cover.jpg",colors:["#f472b6","#0e7490"],shots:["img/princess-1.jpg","img/princess-2.jpg","img/princess-3.jpg","img/princess-4.jpg","img/princess-5.jpg","img/princess-6.jpg"]},
  {id:"desktopia",kind:"game",title:"Desktopia",meta:"Modoly · Unity · PC · release planned",
   short:"A desktop companion farming game. As the team's only programmer I've built 20+ of its systems with an AI-assisted workflow.",
   desc:"A cosy farming game that lives on your desktop. I'm the only programmer in a 6-person team (a director and designer plus 4 artists), and I also help with design.",
@@ -230,7 +230,7 @@ const projects=[
   tags:["C#","Unity 3D","Claude"],links:[],
   cover:null,colors:["#fb923c","#7c2d12"],shots:0}
 ];
-const art=(x,cls,label,c)=>typeof x==="string"?`<img class="${cls}" src="${x}" alt="${label}">`:`<div class="${cls} ph" style="--a:${c[0]};--b:${c[1]}" role="img" aria-label="${label}"><span>${label}</span></div>`;
+const art=(x,cls,label,c)=>typeof x==="string"?`<img class="${cls}" src="${x}" alt="${label}" loading="lazy">`:`<div class="${cls} ph" style="--a:${c[0]};--b:${c[1]}" role="img" aria-label="${label}"><span>${label}</span></div>`;
 const card=p=>`<button class="card" data-id="${p.id}" aria-haspopup="dialog">
  ${art(p.cover,"cover",`Cover image: ${p.title}`,p.colors)}
  <div class="body"><div class="meta">${p.meta}</div><h3>${p.title}${p.status?`<span class="status">${p.status}</span>`:""}</h3><p>${p.short}</p><span class="more">See details &rarr;</span></div>
