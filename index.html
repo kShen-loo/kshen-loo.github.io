@@ -172,7 +172,7 @@ footer{color:var(--bandacc);font-size:14px;margin-top:40px}
  <div class="grid" id="softwareGrid"></div>
  <h3 class="group">Games</h3>
  <div class="grid" id="gameGrid"></div>
- <p class="note">Cover art and screenshots for the other projects are being added.</p>
+ <p class="note">Screenshots for the Job-Ad Matcher are coming once its front end is built.</p>
 </div></section>
 
 <section id="contact" class="band"><div class="wrap">
@@ -225,23 +225,23 @@ const projects=[
   facts:[["Role","Programmer & Assistant Designer (part-time)"],["Engine","Unity, C#"],["Team","6 people"]],
   did:["Built 20+ game systems, including inventory and storage, a gacha system with pity, save and load, localisation (English, Chinese, Malay) and context-aware cursors.","Each system is designed (by me or with Claude), reviewed, then built and tested with Claude Code.","Created reusable AI skills and kept each system's context in Obsidian notes shared with the team, so teammates and the AI work from the latest state."],
   tags:["C#","Unity","Claude Code","Obsidian"],links:[],
-  cover:null,colors:["#86efac","#15803d"],shots:3},
+  cover:"img/desktopia-1.jpg",coverPos:"50% 100%",colors:["#86efac","#15803d"],shots:["img/desktopia-1.jpg","img/desktopia-2.jpg","img/desktopia-3.jpg","img/desktopia-4.jpg","img/desktopia-5.jpg"]},
  {id:"racer",kind:"game",title:"Unannounced arcade racing game",meta:"Scarlet Studio · Unity",
   short:"Main programmer on an in-house arcade racer, built as separate systems with Claude as part of the team's workflow.",
-  desc:"An in-house arcade racing game that hasn't been announced yet, so there are no screenshots. I was the main programmer.",
+  desc:"An in-house arcade racing game that hasn't been announced yet, set on stylised city streets and mountain roads. I was the main programmer.",
   facts:[["Role","Main programmer"],["Engine","Unity 3D, C#"],["Year","2025"]],
   did:["Built the vehicle system, 3D character controller, dialogue system and quest system as separate modules that can be extended without rewriting each other.","Wrote the project rules Claude follows and kept each system's context document current."],
   tags:["C#","Unity 3D","Claude"],links:[],
-  cover:null,colors:["#fb923c","#7c2d12"],shots:0}
+  cover:"img/racer-1.jpg",coverPos:"50% 65%",colors:["#fb923c","#7c2d12"],shots:["img/racer-1.jpg","img/racer-2.jpg","img/racer-3.jpg","img/racer-4.jpg","img/racer-5.jpg","img/racer-6.jpg"]}
 ];
-const art=(x,cls,label,c)=>typeof x==="string"?`<img class="${cls}" src="${x}" alt="${label}" loading="lazy">`:`<div class="${cls} ph" style="--a:${c[0]};--b:${c[1]}" role="img" aria-label="${label}"><span>${label}</span></div>`;
+const art=(x,cls,label,c,pos)=>typeof x==="string"?`<img class="${cls}" src="${x}" alt="${label}" loading="lazy"${pos?` style="object-position:${pos}"`:""}>`:`<div class="${cls} ph" style="--a:${c[0]};--b:${c[1]}" role="img" aria-label="${label}"><span>${label}</span></div>`;
 const card=p=>`<button class="card" data-id="${p.id}" aria-haspopup="dialog">
- ${art(p.cover,"cover",`Cover image: ${p.title}`,p.colors)}
+ ${art(p.cover,"cover",`Cover image: ${p.title}`,p.colors,p.coverPos)}
  <div class="body"><div class="meta">${p.meta}</div><h3>${p.title}${p.status?`<span class="status">${p.status}</span>`:""}</h3><p>${p.short}</p><span class="more">See details &rarr;</span></div>
 </button>`;
 const $=id=>document.getElementById(id),dlg=$("dlg"),gal=$("dGal");
 function open(p){
- $("dCover").innerHTML=art(p.cover,"cover",`Cover image: ${p.title}`,p.colors);
+ $("dCover").innerHTML=art(p.cover,"cover",`Cover image: ${p.title}`,p.colors,p.coverPos);
  $("dMeta").textContent=p.meta;$("dTitle").textContent=p.title;$("dDesc").textContent=p.desc;
  $("dFacts").innerHTML=p.facts.map(f=>`<span>${f[0]}: <b>${f[1]}</b></span>`).join("");
  const shots=Array.isArray(p.shots)?p.shots:Array(p.shots).fill(null);
