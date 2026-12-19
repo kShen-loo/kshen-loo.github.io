@@ -205,6 +205,13 @@ footer{color:var(--bandacc);font-size:14px;margin-top:40px}
 <script>{
 // To use real art: put files in img/ and replace a placeholder with a path, e.g. cover:"img/princess-cover.jpg", shots:["img/princess-1.jpg","img/princess-2.jpg"].
 const projects=[
+ {id:"cow",kind:"software",title:"PoE2 CoW Visualizer",status:"Live",meta:"Personal project · JavaScript · WebGL 2 · GitHub Actions",
+  short:"A live war map for Path of Exile 2's Conquerors of Wraeclast event: see who holds every castle, and replay how the front moved.",
+  desc:"The game's public data only shows who holds each castle right now, not how the war got there. This site saves a snapshot about every 15 minutes and turns the history into a map you can play back, scrub through and search, for all four leagues. An unofficial fan project, not affiliated with Grinding Gear Games.",
+  facts:[["Role","Solo developer"],["Stack","Plain JavaScript, WebGL 2, SVG, Node.js, GitHub Actions"],["Status","Live since Dec 2026"]],
+  did:["A collector on a 15-minute schedule fetches all four leagues and saves only what changed, so the history stays small.","It runs with no server or database: GitHub Actions collects the data, commits it and publishes the site.","The Conquest view is a WebGL 2 shader that burns each capture across the land from the new holder's nearest castle. Dragging the timeline either way always ends on the correct state.","The Network view shows castles and their links, and takes over if the browser has no WebGL 2.","Castle details show the holder, time held, strength and neighbours, with search by castle number or account.","Built with Claude Code."],
+  tags:["JavaScript","WebGL 2","SVG","Node.js","GitHub Actions","Claude Code"],links:[["Open the live map","https://kshen-loo.github.io/CoW-Visualizer/"],["Code on GitHub","https://github.com/kShen-loo/CoW-Visualizer"]],
+  cover:"img/cow-cover.jpg",colors:["#5b9bd5","#262321"],shots:["img/cow-1.jpg","img/cow-2.jpg"]},
  {id:"matcher",kind:"software",title:"Job-Ad Matcher",status:"In progress",meta:"Personal project · C# · ASP.NET Core · Vue",
   short:"Paste a job ad and see how well your CV fits it: which requirements you meet, which are missing, and which CV bullets to rewrite.",
   desc:"A web app that reads a job ad with an LLM, compares each requirement with your CV and shows the gaps. The AI only extracts; plain C# decides the score, so the same ad always gets the same result and every rule is unit-tested.",
