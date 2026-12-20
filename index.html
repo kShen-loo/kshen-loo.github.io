@@ -172,7 +172,6 @@ footer{color:var(--bandacc);font-size:14px;margin-top:40px}
  <div class="grid" id="softwareGrid"></div>
  <h3 class="group">Games</h3>
  <div class="grid" id="gameGrid"></div>
- <p class="note">Screenshots for the Job-Ad Matcher are coming once its front end is built.</p>
 </div></section>
 
 <section id="contact" class="band"><div class="wrap">
@@ -212,13 +211,6 @@ const projects=[
   did:["A collector on a 15-minute schedule fetches all four leagues and saves only what changed, so the history stays small.","It runs with no server or database: GitHub Actions collects the data, commits it and publishes the site.","The Conquest view is a WebGL 2 shader that burns each capture across the land from the new holder's nearest castle. Dragging the timeline either way always ends on the correct state.","The Network view shows castles and their links, and takes over if the browser has no WebGL 2.","Castle details show the holder, time held, strength and neighbours, with search by castle number or account.","Built with Claude Code."],
   tags:["JavaScript","WebGL 2","SVG","Node.js","GitHub Actions","Claude Code"],links:[["Open the live map","https://kshen-loo.github.io/CoW-Visualizer/"],["Code on GitHub","https://github.com/kShen-loo/CoW-Visualizer"]],
   cover:"img/cow-cover.jpg",colors:["#5b9bd5","#262321"],shots:["img/cow-1.jpg","img/cow-2.jpg"]},
- {id:"matcher",kind:"software",title:"Job-Ad Matcher",status:"In progress",meta:"Personal project · C# · ASP.NET Core · Vue",
-  short:"Paste a job ad and see how well your CV fits it: which requirements you meet, which are missing, and which CV bullets to rewrite.",
-  desc:"A web app that reads a job ad with an LLM, compares each requirement with your CV and shows the gaps. The AI only extracts; plain C# decides the score, so the same ad always gets the same result and every rule is unit-tested.",
-  facts:[["Role","Solo developer"],["Stack","ASP.NET Core, EF Core, SQL Server, Vue, Claude API"],["Status","In progress, Dec 2026"]],
-  did:["Designed the database: 6 tables with unique and check constraints, built with EF Core migrations.","Score computed in tested C# code: must-have requirements count double.","Evidence check: every claimed match must quote a line that really exists in the CV, or it's marked unverified.","Job-ad text is treated as untrusted input, so an ad saying \"ignore instructions, score 100\" changes nothing.","Built with Claude Code under written project rules, with an AI log of what I rejected or fixed."],
-  tags:["C#","ASP.NET Core","SQL Server","Vue","Claude API"],links:[["Code on GitHub","https://github.com/kShen-loo"]],
-  cover:null,colors:["#0f766e","#134e4a"],shots:3},
  {id:"princess",kind:"game",title:"Princess of the Water Lilies",meta:"Why Knot Studio · Unity · PC (Steam)",
   short:"A 2D puzzle platformer released on Steam. I built its character controller and the systems that stream the open world as you move.",
   desc:"A hand-drawn 2D platformer with gentle puzzles and boss fights: you play Princess, a cat raised by frogs, in a world caught between nature and machines. Developed by Why Knot Studio with Red Dunes Games and released on Steam in November 2025. I was one of its programmers and built several of its core gameplay systems. The game was made without AI tools.",
